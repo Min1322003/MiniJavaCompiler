@@ -1,0 +1,59 @@
+java -cp "out:antlr-4.13.2-complete.jar" \
+  org.antlr.v4.gui.TestRig MiniJava goal \
+  -tree tests/error_multiple.java \
+  > /tmp/multiple-tree.txt 2> /tmp/multiple-errors.txt
+
+cat /tmp/multiple-errors.txt
+grep -o 'println' /tmp/multiple-tree.txt
+
+for file in tests/error_*.java; do
+    echo "Testing: $file"
+    java -cp "out:antlr-4.13.2-complete.jar" \
+        org.antlr.v4.gui.TestRig MiniJava goal \
+        -tree "$file" > /tmp/parser-tree.txt 2> /tmp/parser-errors.txt
+
+    if [ -s /tmp/parser-errors.txt ]; then
+        echo "SYNTAX ERRORS DETECTED:"
+        cat /tmp/parser-errors.txt
+    else
+        echo "No syntax errors reported"
+    fi
+    echo "--------------------"
+done
+
+
+
+for file in SampleMiniJavaPrograms/*.java; do
+    echo "Testing: $file"
+    java -cp "out:antlr-4.13.2-complete.jar" \
+        org.antlr.v4.gui.TestRig MiniJava goal "$file" \
+        -tree > /dev/null 2> /tmp/parser-errors.txt
+
+    if [ -s /tmp/parser-errors.txt ]; then
+        echo "FAILED:"
+        cat /tmp/parser-errors.txt
+    else
+        echo "PASSED"
+    fi
+    echo "--------------------"
+done
+
+
+
+javac -cp "antlr-4.13.2-complete.jar" -d out generated/*.java
+
+java -cp "out:antlr-4.13.2-complete.jar" \
+    org.antlr.v4.gui.TestRig MiniJava goal \
+    -tree tests/test_types.java \
+    > /tmp/types-tree.txt 2> /tmp/types-errors.txt
+
+cat /tmp/types-errors.txt
+
+
+javac -cp "antlr-4.13.2-complete.jar" \
+    -d out generated/*.java
+
+javac -cp "antlr-4.13.2-complete.jar" -d out generated/*.java src/semantic/*.java
+
+java -cp "out:antlr-4.13.2-complete.jar" SymbolTableDemo SampleMiniJavaPrograms/Factorial.java
+

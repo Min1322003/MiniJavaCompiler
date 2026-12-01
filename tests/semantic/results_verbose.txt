@@ -1,0 +1,322 @@
+==============================================
+       MINIJAVA SEMANTIC ANALYSIS TESTS
+==============================================
+
+Compiling MiniJava compiler...
+Compilation successful.
+
+
+################################################
+TEST: tests/semantic/expression_errors.java
+################################################
+
+===== SYMBOL TABLE =====
+
+class Test
+  Fields:
+  Methods:
+    main(String[]) : void
+      Parameter: parameter String[] args
+      Local: local int x
+      Local: local boolean flag
+
+===== DECLARATION ERRORS =====
+No declaration errors found.
+
+===== INHERITANCE ERRORS =====
+No inheritance or override errors found.
+
+===== SYMBOL RESOLUTION AND TYPE ERRORS =====
+line 6: Operator + or - requires numeric operands, but found boolean and int
+line 8: The condition of an if statement must be boolean; found int
+line 13: Array lookup requires an int[] expression; found int
+
+----------------------------------------------
+RESULT: PASS
+----------------------------------------------
+
+################################################
+TEST: tests/semantic/invocation_errors.java
+################################################
+
+===== SYMBOL TABLE =====
+
+class Test
+  Fields:
+  Methods:
+    main(String[]) : void
+      Parameter: parameter String[] args
+      Local: local Calculator c
+
+class Calculator
+  Fields:
+  Methods:
+    add(int) : int
+      Parameter: parameter int x
+
+===== DECLARATION ERRORS =====
+No declaration errors found.
+
+===== INHERITANCE ERRORS =====
+No inheritance or override errors found.
+
+===== SYMBOL RESOLUTION AND TYPE ERRORS =====
+line 6: Argument 1 of method add expects int but received boolean
+line 7: Class Calculator has no method named subtract
+
+----------------------------------------------
+RESULT: PASS
+----------------------------------------------
+
+################################################
+TEST: tests/semantic/duplicate_declarations.java
+################################################
+
+===== SYMBOL TABLE =====
+
+class Test
+  Fields:
+  Methods:
+    main(String[]) : void
+      Parameter: parameter String[] args
+
+class Example
+  Fields:
+    field int value
+  Methods:
+    calculate(int) : int
+      Parameter: parameter int x
+      Local: local int result
+    getValue() : int
+
+===== DECLARATION ERRORS =====
+line 8: Duplicate field declaration: value in class Example
+line 11: Duplicate local variable declaration: x in method calculate (or it conflicts with a parameter)
+line 13: Duplicate local variable declaration: result in method calculate (or it conflicts with a parameter)
+line 22: Duplicate method declaration: getValue() in class Example
+
+===== INHERITANCE ERRORS =====
+No inheritance or override errors found.
+
+===== SYMBOL RESOLUTION AND TYPE ERRORS =====
+No symbol resolution or type errors found.
+
+----------------------------------------------
+RESULT: PASS
+----------------------------------------------
+
+################################################
+TEST: tests/semantic/overload_errors.java
+################################################
+
+===== SYMBOL TABLE =====
+
+class Test
+  Fields:
+  Methods:
+    main(String[]) : void
+      Parameter: parameter String[] args
+
+class Example
+  Fields:
+  Methods:
+    calculate(int) : int
+      Parameter: parameter int x
+
+===== DECLARATION ERRORS =====
+line 11: Method overloading is not allowed: calculate(boolean) in class Example
+
+===== INHERITANCE ERRORS =====
+No inheritance or override errors found.
+
+===== SYMBOL RESOLUTION AND TYPE ERRORS =====
+No symbol resolution or type errors found.
+
+----------------------------------------------
+RESULT: PASS
+----------------------------------------------
+
+################################################
+TEST: tests/semantic/override_errors.java
+################################################
+
+===== SYMBOL TABLE =====
+
+class Test
+  Fields:
+  Methods:
+    main(String[]) : void
+      Parameter: parameter String[] args
+
+class Parent
+  Fields:
+  Methods:
+    getValue() : int
+
+class Child extends Parent
+  Fields:
+  Methods:
+    getValue() : boolean
+
+===== DECLARATION ERRORS =====
+No declaration errors found.
+
+===== INHERITANCE ERRORS =====
+Invalid override in class Child: method getValue() returns boolean, but inherited method returns int
+
+===== SYMBOL RESOLUTION AND TYPE ERRORS =====
+No symbol resolution or type errors found.
+
+----------------------------------------------
+RESULT: PASS
+----------------------------------------------
+
+################################################
+TEST: tests/semantic/illegal_inheritance.java
+################################################
+
+===== SYMBOL TABLE =====
+
+class Test
+  Fields:
+  Methods:
+    main(String[]) : void
+      Parameter: parameter String[] args
+
+class MissingChild extends UnknownParent
+  Fields:
+  Methods:
+
+class A extends B
+  Fields:
+  Methods:
+
+class B extends A
+  Fields:
+  Methods:
+
+===== DECLARATION ERRORS =====
+No declaration errors found.
+
+===== INHERITANCE ERRORS =====
+Class MissingChild extends unknown class UnknownParent
+Illegal inheritance: cycle detected involving class A
+
+===== SYMBOL RESOLUTION AND TYPE ERRORS =====
+No symbol resolution or type errors found.
+
+----------------------------------------------
+RESULT: PASS
+----------------------------------------------
+
+################################################
+TEST: tests/semantic/valid_program.java
+################################################
+
+===== SYMBOL TABLE =====
+
+class Test
+  Fields:
+  Methods:
+    main(String[]) : void
+      Parameter: parameter String[] args
+      Local: local Calculator c
+      Local: local int result
+      Local: local double decimal
+
+class Calculator
+  Fields:
+  Methods:
+    add(int, int) : int
+      Parameter: parameter int x
+      Parameter: parameter int y
+      Local: local int result
+
+===== DECLARATION ERRORS =====
+No declaration errors found.
+
+===== INHERITANCE ERRORS =====
+No inheritance or override errors found.
+
+===== SYMBOL RESOLUTION AND TYPE ERRORS =====
+No symbol resolution or type errors found.
+
+----------------------------------------------
+RESULT: PASS
+----------------------------------------------
+
+################################################
+TEST: tests/semantic/valid_inheritance.java
+################################################
+
+===== SYMBOL TABLE =====
+
+class Test
+  Fields:
+  Methods:
+    main(String[]) : void
+      Parameter: parameter String[] args
+      Local: local Parent p
+      Local: local Child c
+
+class Parent
+  Fields:
+  Methods:
+    getValue() : int
+
+class Child extends Parent
+  Fields:
+  Methods:
+    calculate() : int
+
+===== DECLARATION ERRORS =====
+No declaration errors found.
+
+===== INHERITANCE ERRORS =====
+No inheritance or override errors found.
+
+===== SYMBOL RESOLUTION AND TYPE ERRORS =====
+No symbol resolution or type errors found.
+
+----------------------------------------------
+RESULT: PASS
+----------------------------------------------
+
+################################################
+TEST: tests/semantic/type_conversion_errors.java
+################################################
+
+===== SYMBOL TABLE =====
+
+class Test
+  Fields:
+  Methods:
+    main(String[]) : void
+      Parameter: parameter String[] args
+      Local: local int whole
+      Local: local double decimal
+
+===== DECLARATION ERRORS =====
+No declaration errors found.
+
+===== INHERITANCE ERRORS =====
+No inheritance or override errors found.
+
+===== SYMBOL RESOLUTION AND TYPE ERRORS =====
+line 7: Cannot assign double to variable whole of type int
+
+----------------------------------------------
+RESULT: PASS
+----------------------------------------------
+
+
+==============================================
+             FINAL TEST SUMMARY
+==============================================
+
+Total tests : 9
+Passed      : 9
+Failed      : 0
+
+All semantic tests passed!
+==============================================
