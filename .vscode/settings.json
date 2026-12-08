@@ -1,0 +1,12 @@
+{
+  "java.project.sourcePaths": [
+    "generated",
+    "src"
+  ],
+  "java.project.outputPath": "out",
+  "java.project.referencedLibraries": [
+    "antlr-4.13.2-complete.jar",
+    "tools/jasmin.jar"
+  ],
+  "java.dependency.packagePresentation": "hierarchical"
+}

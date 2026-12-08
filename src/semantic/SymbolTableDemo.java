@@ -1,6 +1,8 @@
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 
+
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
@@ -105,6 +107,34 @@ public class SymbolTableDemo {
             for (String error : typeErrors) {
                 System.out.println(error);
             }
+        }
+        // Phase 5: Code generation.
+        if (declarationErrors.isEmpty()
+                && inheritanceErrors.isEmpty()
+                && typeErrors.isEmpty()) {
+
+            System.out.println("\n===== CODE GENERATION =====");
+
+            Path inputPath = Path.of(args[0]);
+
+            String fileName = inputPath.getFileName().toString();
+            String jasminFileName =
+                    fileName.replaceFirst("\\.java$", ".j");
+
+            Path outputPath =
+                    inputPath.resolveSibling(jasminFileName);
+
+            CodeGenerator generator = new CodeGenerator();
+            generator.generate(tree, outputPath);
+
+            System.out.println(
+                    "Generated Jasmin file: " + outputPath
+            );
+
+        } else {
+            System.out.println(
+                    "\nCode generation skipped: semantic errors found."
+            );
         }
     }
 }

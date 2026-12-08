@@ -57,3 +57,22 @@ javac -cp "antlr-4.13.2-complete.jar" -d out generated/*.java src/semantic/*.jav
 
 java -cp "out:antlr-4.13.2-complete.jar" SymbolTableDemo SampleMiniJavaPrograms/Factorial.java
 
+
+
+
+javac -cp "antlr-4.13.2-complete.jar" \
+    -d out \
+    generated/*.java \
+    src/*.java \
+    src/semantic/*.java
+
+    java -cp "out:antlr-4.13.2-complete.jar" \
+    SymbolTableDemo tests/codegen/MethodTest.java
+
+
+    java -jar tools/jasmin.jar \
+    tests/codegen/MethodTest.j \
+    tests/codegen/Calculator.j
+
+mv -f MethodTest.class Calculator.class tests/codegen/
+
